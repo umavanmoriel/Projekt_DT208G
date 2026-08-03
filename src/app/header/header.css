@@ -1,0 +1,7 @@
+.nav-list {
+    background-color: white;
+}
+
+.nav-list.currentPage{
+    background-color: black;
+}
