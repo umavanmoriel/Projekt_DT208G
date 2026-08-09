@@ -1,1 +1,27 @@
-<p>startpage works!</p>
+<div class="table-container">
+    <p>Listar av totalt {{ courseList.length }} kurser</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Kurskod</th>
+                <th>Kursnamn</th>
+                <th>Poäng</th>
+                <th>Ämne</th>
+                <th>Kursplan</th>
+                <th>Lägg till ramschema</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (course of courseList; track course.courseCode) {
+                <tr>
+                    <td>{{course.courseCode}}</td>
+                    <td>{{course.courseName}}</td>
+                    <td>{{course.points}}</td>
+                    <td>{{course.subject}}</td>
+                    <td><a [href]="course.syllabus" target="_blank">Kursplan</a></td>
+                    <td><button class="addButton">Lägg till kurs</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

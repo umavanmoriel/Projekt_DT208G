@@ -1,0 +1,91 @@
+
+.table-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 50px;
+  overflow-x: auto;
+  background: #FEFEFE;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inria Serif', serif;
+  font-size: 0.95rem;
+}
+
+thead {
+  background: #F2F2F2;
+  color: #0D0D0D;
+  border-bottom: 2px solid #BA9731;
+}
+
+thead tr {
+  border-bottom: 2px solid #BA9731;
+}
+
+th {
+  padding: 20px 30px;
+  text-align: left;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(186, 151, 49, 0.04);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+td {
+  padding: 10px 20px;
+  color: #0D0D0D;
+  vertical-align: middle;
+}
+
+td a {
+  color: #BA9731;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+td a:hover {
+  color: #DACE84;
+}
+
+.addButton {
+  background: transparent;
+  color: #BA9731;
+  border: 1px solid #BA9731;
+  padding: 5px 20px;
+  border-radius: 4px;
+  font-family: 'Inria Serif', serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.addButton:hover {
+  background: #BA9731;
+  color: #FEFEFE;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(186, 151, 49, 0.25);
+}
+
+.addButton:active {
+  transform: translateY(0px);
+}
