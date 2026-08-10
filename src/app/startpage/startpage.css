@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 50px 50px;
+  padding: 50px 0px;
   overflow-x: auto;
   background: #FEFEFE;
   border-radius: 8px;
@@ -11,7 +11,7 @@
 }
 
 table {
-  width: 100%;
+  width: 1200px;
   border-collapse: collapse;
   font-family: 'Inria Serif', serif;
   font-size: 0.95rem;
@@ -88,4 +88,79 @@ td a:hover {
 
 .addButton:active {
   transform: translateY(0px);
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(186, 151, 49, 0.08);
+  margin-bottom: 1rem;
+}
+
+.course-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  color: #0D0D0D;
+  font-family: 'Inria Serif', serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.filter-input {
+  padding: 0.4rem 0.8rem 0.4rem 2.2rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  font-family: 'Inria Serif', serif;
+  font-size: 0.9rem;
+  min-width: 200px;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: #BA9731;
+}
+
+.search-icon {
+  width: 18px;
+  height: 18px;
+  margin-left: -1.8rem;
+  opacity: 0.4;
+}
+
+.filter-select {
+  padding: 0.4rem 1.8rem 0.4rem 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  font-family: 'Inria Serif', serif;
+  font-size: 0.9rem;
+  min-width: 180px;
+  background: #FEFEFE;
+  cursor: pointer;
+  appearance: none;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #BA9731;
+}
+
+.filter-text {
+  color: #666;
+  font-family: 'Inria Serif', serif;
+  font-size: 0.9rem;
+  margin: 0;
+  margin-left: auto;
 }

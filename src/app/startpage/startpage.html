@@ -1,5 +1,21 @@
+<div class="filter-container">
+        <div class="course-filter">
+        <label class="filter-label" for="filter">Filtrera:</label>
+        <input class="filter-input" type="text" id="filter" [(ngModel)] = "filterValue" (input)="applyFilter()" placeholder="Sök kurser...">
+        <img [src]="searchIcon" alt="Sök ikon" class="search-icon">
+    </div>
+    <div class="filter-group">
+        <label class="filter-label" for="subjectFilter">Ämne:</label>
+        <select class="filter-select" id="subjectFilter" [(ngModel)]="selectedSubject" (change)="applyFilter()">
+            <option value="">Alla ämnen</option>
+                @for (subject of uniqueSubjects; track subject) {
+            <option [value]="subject">{{ subject }}</option>
+            }
+        </select>
+    </div>
+    <p class="filter-text">Listar {{ filteredCourses.length }}  av totalt {{ courseList.length }} kurser</p>
+</div>
 <div class="table-container">
-    <p>Listar av totalt {{ courseList.length }} kurser</p>
     <table>
         <thead>
             <tr>
@@ -12,7 +28,7 @@
             </tr>
         </thead>
         <tbody>
-            @for (course of courseList; track course.courseCode) {
+            @for (course of filteredCourses; track $index) {
                 <tr>
                     <td>{{course.courseCode}}</td>
                     <td>{{course.courseName}}</td>
