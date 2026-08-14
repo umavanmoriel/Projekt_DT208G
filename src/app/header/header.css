@@ -2,9 +2,6 @@
   background: #FEFEFE;
   padding: 0.8rem 2.5rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
   border-bottom: 1px solid rgba(186, 151, 49, 0.06);
 }
 
