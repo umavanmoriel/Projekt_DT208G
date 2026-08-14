@@ -1,43 +1,79 @@
 <div class="filter-container">
-        <div class="course-filter">
-        <label class="filter-label" for="filter">Filtrera:</label>
-        <input class="filter-input" type="text" id="filter" [(ngModel)] = "filterValue" (input)="applyFilter()" placeholder="Sök kurser...">
+    <div>
+        <label class="search-label" for="search">Sök kurser:</label>
+        <input class="search-input" type="text" id="search" [(ngModel)] = "filterValue" (input)="applyFilter()" placeholder="Sök kurser efter kursnamn, kurskod, ämne...">
         <img [src]="searchIcon" alt="Sök ikon" class="search-icon">
     </div>
-    <div class="filter-group">
-        <label class="filter-label" for="subjectFilter">Ämne:</label>
-        <select class="filter-select" id="subjectFilter" [(ngModel)]="selectedSubject" (change)="applyFilter()">
-            <option value="">Alla ämnen</option>
+    <div>
+        <label class="sort-label" for="subjectFilter">Välj Ämne:</label>
+        <select class="sort-select" id="subjectFilter" [(ngModel)]="selectedSubject" (change)="applyFilter()">
+            <option value="">Välj ämne</option>
                 @for (subject of uniqueSubjects; track subject) {
             <option [value]="subject">{{ subject }}</option>
             }
         </select>
     </div>
-    <p class="filter-text">Listar {{ filteredCourses.length }}  av totalt {{ courseList.length }} kurser</p>
+    <button class="clearFilterButton" (click)="clearFilters()">
+        Rensa filter
+    </button>
 </div>
-<div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th>Kurskod</th>
-                <th>Kursnamn</th>
-                <th>Poäng</th>
-                <th>Ämne</th>
-                <th>Kursplan</th>
-                <th>Lägg till ramschema</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (course of filteredCourses; track $index) {
+<div class="table-wrapper">
+    <p class="filter-text">Listar {{ filteredCourses.length }}  av totalt {{ courseList.length }} kurser</p>
+    <div class="table-container">
+        <table>
+            <thead>
                 <tr>
-                    <td>{{course.courseCode}}</td>
-                    <td>{{course.courseName}}</td>
-                    <td>{{course.points}}</td>
-                    <td>{{course.subject}}</td>
-                    <td><a [href]="course.syllabus" target="_blank">Kursplan</a></td>
-                    <td><button class="addButton">Lägg till kurs</button></td>
+                    <th (click)="setSortBy('courseCode')">
+                        Kurskod
+                        <span class="sort-icon" 
+                            [style.color]="sortBy === 'courseCode' ? '#BA9731' : '#999'">
+                            {{ sortBy === 'courseCode' ? (sortDirection === 'asc' ? '▲' : '▼') : '▲▼' }}
+                        </span>
+                    </th>
+                    <th (click)="setSortBy('courseName')">
+                        Kursnamn
+                        <span class="sort-icon" 
+                            [style.color]="sortBy === 'courseName' ? '#BA9731' : '#999'">
+                            {{ sortBy === 'courseName' ? (sortDirection === 'asc' ? '▲' : '▼') : '▲▼' }}
+                        </span>
+                    </th>
+                    <th (click)="setSortBy('points')">
+                        Poäng
+                        <span class="sort-icon" 
+                            [style.color]="sortBy === 'points' ? '#BA9731' : '#999'">
+                            {{ sortBy === 'points' ? (sortDirection === 'asc' ? '▲' : '▼') : '▲▼' }}
+                        </span>
+                    </th>
+                    <th (click)="setSortBy('subject')">
+                        Ämne
+                        <span class="sort-icon" 
+                            [style.color]="sortBy === 'subject' ? '#BA9731' : '#999'">
+                            {{ sortBy === 'subject' ? (sortDirection === 'asc' ? '▲' : '▼') : '▲▼' }}
+                        </span>
+                    </th>
+                    <th>Kursplan</th>
+                    <th>Lägg till</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @for (course of filteredCourses; track $index) {
+                    <tr>
+                        <td>{{course.courseCode}}</td>
+                        <td class="courseNameCell">{{course.courseName}}</td>
+                        <td>{{course.points}}</td>
+                        <td class="courseSubCell">{{course.subject}}</td>
+                        <td><a [href]="course.syllabus" target="_blank">Kursplan</a></td>
+                        <td>
+                            <button 
+                                class="addButton" 
+                                (click)="addCourse(course)"
+                                [disabled]="isCourseSaved(course.courseCode)">
+                                {{ isCourseSaved(course.courseCode) ? 'Kursen är tillagd' : 'Lägg till' }}
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>

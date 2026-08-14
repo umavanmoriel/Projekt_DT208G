@@ -1,17 +1,24 @@
 
+/* Tabell */
+
 .table-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 50px 0px;
-  overflow-x: auto;
   background: #FEFEFE;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  padding: 0 10px;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  max-width: 100vw;
+  overflow-x: scroll;
+}
+
+.table-wrapper {
+  display: inline-block; 
 }
 
 table {
-  width: 1200px;
+  min-width: 900px;
+  max-width: 1200px;
+  width: max-content;
   border-collapse: collapse;
   font-family: 'Inria Serif', serif;
   font-size: 0.95rem;
@@ -28,11 +35,22 @@ thead tr {
 }
 
 th {
-  padding: 20px 30px;
+  padding: 10px;
   text-align: left;
   font-weight: 500;
   letter-spacing: 0.3px;
   white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease;
+}
+
+th:hover {
+  background: rgba(186, 151, 49, 0.05);
+}
+
+th:active {
+  background: rgba(186, 151, 49, 0.1);
 }
 
 tbody tr {
@@ -48,11 +66,29 @@ tbody tr:last-child {
   border-bottom: none;
 }
 
+
 td {
-  padding: 10px 20px;
+  padding: 10px;
+  height: 70px;
   color: #0D0D0D;
   vertical-align: middle;
 }
+
+.courseNameCell {
+  max-width: 280px;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+  white-space: normal;  
+}
+
+.courseSubCell {
+  max-width: 280px;
+  min-width: 280px;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+  white-space: normal;  
+}
+
 
 td a {
   color: #BA9731;
@@ -77,90 +113,311 @@ td a:hover {
   cursor: pointer;
   transition: all 0.3s ease;
   white-space: nowrap;
+  width: 150px;
 }
 
-.addButton:hover {
+.addButton:hover:not(:disabled) {
   background: #BA9731;
   color: #FEFEFE;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(186, 151, 49, 0.25);
 }
 
-.addButton:active {
+.addButton:active:not(:disabled) {
   transform: translateY(0px);
 }
 
+.addButton:disabled {
+  background: #F2F2F2;
+  color: #999;
+  border: 1px solid #ddd;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* Filter */
+
 .filter-container {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1rem 0;
-  flex-wrap: wrap;
-  border-bottom: 1px solid rgba(186, 151, 49, 0.08);
-  margin-bottom: 1rem;
+  background-color: #FEFEFE;
+  padding: 28px 32px;
+  margin-bottom: 30px;
+  gap: 18px;
 }
 
-.course-filter {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.filter-container:hover {
+  box-shadow: 0 12px 40px rgba(13, 13, 13, 0.08), 
+              0 2px 8px rgba(186, 151, 49, 0.05);
 }
 
-.filter-group {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+/* Sök */
 
-.filter-label {
+.search-input {
+  padding: 12px 44px 12px 16px;
+  border: 2px solid #E8E0C8;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: #FEFEFE;
   color: #0D0D0D;
-  font-family: 'Inria Serif', serif;
-  font-size: 0.9rem;
-  font-weight: 500;
+  transition: all 0.3s ease;
+  width: 400px;
+  height: 40px;
+  box-sizing: border-box;
 }
 
-.filter-input {
-  padding: 0.4rem 0.8rem 0.4rem 2.2rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
-  font-family: 'Inria Serif', serif;
-  font-size: 0.9rem;
-  min-width: 200px;
-}
-
-.filter-input:focus {
+.search-input:focus {
   outline: none;
   border-color: #BA9731;
+  box-shadow: 0 0 0 4px rgba(186, 151, 49, 0.08);
+  background: #FFFFFF;
+}
+
+.search-input::placeholder {
+  color: #B5B0A0;
+  font-weight: 400;
 }
 
 .search-icon {
   width: 18px;
   height: 18px;
-  margin-left: -1.8rem;
-  opacity: 0.4;
+  opacity: 0.35;
+  pointer-events: none;
+  margin-left: -1.5rem;
+  margin-bottom: -0.20rem;
+  transition: opacity 0.3s ease;
 }
 
-.filter-select {
-  padding: 0.4rem 1.8rem 0.4rem 0.8rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
-  font-family: 'Inria Serif', serif;
-  font-size: 0.9rem;
-  min-width: 180px;
-  background: #FEFEFE;
+.search-input:focus ~ .search-icon {
+  opacity: 0.7;
+}
+
+
+label {
+  display: none;
+}
+
+/* Sortering */
+
+.sort-select {
+  padding: 5px 40px 5px 16px;
+  border: 2px solid #E8E0C8;
+  border-radius: 10px;
+  background-color: #FEFEFE;
+  color: #0D0D0D;
+  font-size: 0.95rem;
   cursor: pointer;
+  transition: all 0.3s ease;
   appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23BA9731' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  width: 400px;
+  height: 40px;
+  box-sizing: border-box;
 }
 
-.filter-select:focus {
+.sort-select:hover {
+  border-color: #BA9731;
+  background-color: #FFFAF0;
+}
+
+.sort-select:focus {
   outline: none;
   border-color: #BA9731;
+  box-shadow: 0 0 0 4px rgba(186, 151, 49, 0.08);
+  background-color: #FFFFFF;
+}
+
+.sort-select option {
+  padding: 8px;
+  background: #FEFEFE;
+  color: #0D0D0D;
+}
+
+.sort-icon {
+  font-size: 0.65rem;
+  margin-left: 0.4rem;
+  transition: color 0.2s ease;
+  display: inline-block;
+  width: 18px;
+  text-align: center;
+}
+
+
+/* Rensa knapp */
+.clearFilterButton {
+  background: transparent;
+  color: #d32f2f;
+  border: 2px solid #d32f2f;
+  padding: 5px 20px;
+  border-radius: 10px;
+  font-family: 'Inria Serif', serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  height: 40px;
+}
+
+.clearFilterButton:hover {
+  background: #d32f2f;
+  color: #FEFEFE;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.25);
+}
+
+.clearFilterButton:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: 0 2px 8px rgba(186, 151, 49, 0.2);
 }
 
 .filter-text {
-  color: #666;
-  font-family: 'Inria Serif', serif;
-  font-size: 0.9rem;
+  color: #0D0D0D;
+  font-size: 0.85rem;
   margin: 0;
-  margin-left: auto;
+  font-weight: 400;
+  text-align: center;
+  border-top: 2px solid #F0E8D8;
+  padding: 14px 0px 20px 0px;
+  margin-top: 2px;
+  opacity: 0.6;
+  letter-spacing: 0.2px;
+}
+
+
+@media (max-width: 1024px) {
+
+  .table-container {
+    padding: 10px 5px;
+  }
+  
+  table {
+    min-width: 700px;
+    font-size: 0.8rem;
+    width: auto;
+  }
+  
+  th, td {
+    padding: 5px;
+    height: 50px;
+  }
+
+  .courseSubCell {
+    min-width: 150px; 
+  }
+
+  .filter-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #FEFEFE;
+    padding: 28px 32px;
+    margin-bottom: 30px;
+    gap: 18px;
+  }
+
+  .search-input,
+  .sort-select {
+    font-size: 0.9rem;
+    padding: 10px 38px 10px 14px;
+    border-radius: 8px;
+    width: 400px;
+  }
+
+  .clearFilterButton {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    width: 150px;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+  .filter-container {
+    flex-direction: column;
+    padding: 28px 20px;
+    gap: 18px;
+  }
+
+  .search-input,
+  .sort-select {
+    font-size: 0.9rem;
+    padding: 10px 38px 10px 14px;
+    border-radius: 8px;
+    width: 280px;
+  }
+
+  .clearFilterButton {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    width: 280px;
+  }
+
+  .table-container {
+  display: block;
+  background: #FEFEFE;
+  padding: 0 10px;
+  width: 100%;
+  overflow-x: auto;  
+  box-sizing: border-box;
+}
+
+  table {
+    min-width: 500px;
+    font-size: 0.75rem;
+  }
+
+  th, td {
+    padding: 6px 8px;
+  }
+
+  .courseSubCell {
+    min-width: 150px; 
+  }
+
+}
+
+@media (max-width: 380px) {
+  .filter-container {
+    flex-direction: column;
+    padding: 20px 15px;
+    gap: 15px;
+  }
+
+  .search-input,
+  .sort-select {
+    font-size: 0.85rem;
+    padding: 8px 34px 8px 12px;
+    border-radius: 6px;
+    width: 240px;
+  }
+
+  .clearFilterButton {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 240px;
+  }
+
+  table {
+    min-width: 380px;
+    font-size: 0.7rem;
+  }
+  
+  th, td {
+    padding: 4px 6px;
+  }
+
+  .courseSubCell {
+    min-width: 150px; 
+  }
+
 }

@@ -1,0 +1,50 @@
+<div class="courses-container">
+    <h2>Mina kurser</h2>
+    
+    @if (savedCourses.length === 0) {
+        <p class="empty-message">Du har inga sparade kurser ännu</p>
+    } @else {
+        <div class="table-header">
+            <p class="count">Totalt {{ savedCourses.length }} kurser och {{ getTotalPoints() }} hp</p>
+            <button class="clearButton" (click)="clearAll()">
+                Rensa alla
+            </button>
+        </div>
+        <div class="table-wrapper">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kurskod</th>
+                            <th>Kursnamn</th>
+                            <th>Poäng</th>
+                            <th>Ämne</th>
+                            <th>Kursplan</th>
+                            <th>Åtgärd</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (course of savedCourses; track course.courseCode) {
+                            <tr>
+                                <td><strong>{{ course.courseCode }}</strong></td>
+                                <td class="courseNameCell">{{ course.courseName }}</td>
+                                <td>{{ course.points }} hp</td>
+                                <td class="courseNameCell">{{ course.subject }}</td>
+                                <td>
+                                    <a [href]="course.syllabus" target="_blank" class="syllabus-link">
+                                        Kursplan
+                                    </a>
+                                </td>
+                                <td>
+                                    <button class="removeButton" (click)="removeCourse(course.courseCode)">
+                                        Ta bort
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

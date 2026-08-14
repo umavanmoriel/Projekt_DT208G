@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { About } from './about';
+import { About } from './saved-courses';
 
 describe('About', () => {
   let component: About;
