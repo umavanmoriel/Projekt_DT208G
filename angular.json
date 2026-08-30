@@ -16,6 +16,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/Projekt_DT208G",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
