@@ -57,3 +57,12 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+## Publicerad Applikation
+
+
+
+## Projektet uppfyller bara Grundkrav
+
+Denna applikation är en kurskatalog för ett fiktivt universitet som är utvecklad med Angular och TypeScript. Användaren kan söka, sortera och filtrera bland kurser från en JSON-fil samt skapa ett personligt ramschema genom att välja kurser. Schemat sparas i webbläsarens localStorage så att det finns kvar vid nästa besök. Webbplatsen är responsive och fungerar på både dator och mobila enheter.
