@@ -61,7 +61,7 @@ For more information on using the Angular CLI, including detailed command refere
 
 ## Publicerad Applikation
 
-
+[Projekt_DT208G](https://projektdt208gmiun.netlify.app/startpage)
 
 ## Projektet uppfyller bara Grundkrav
 
